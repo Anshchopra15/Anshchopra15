@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genuine Parts | Mech4Deals</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Hero Section -->
+  <section 
+  class="py-20 bg-center bg-cover bg-no-repeat text-center text-white relative"
+  style="background-image: url(https://png.pngtree.com/background/20231017/original/pngtree-3d-illustration-of-car-components-spare-parts-and-accessories-picture-image_5585523.jpg);
+  size: contain center center; background-size: cover; height: 390px;"
+>
+  <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+  <div class="relative z-10">
+    <h1 class="text-4xl font-bold mb-4">Find Genuine Spare Parts</h1>
+    <p class="max-w-2xl mx-auto mb-6 text-lg">Select your car details and get 100% genuine parts delivered to your doorstep.</p>
+  </div>
+</section>
+
+  <!-- Car Details Form -->
+  <section class="py-12">
+    <form id="partsForm" class="bg-white max-w-5xl mx-auto p-8 rounded-xl shadow grid grid-cols-1 md:grid-cols-2 gap-4">
+      <select id="brand" class="border p-3 rounded" required>
+        <option value="">Select Brand</option>
+        <option>Toyota</option>
+        <option>Hyundai</option>
+        <option>Honda</option>
+      </select>
+
+      <select id="model" class="border p-3 rounded" required>
+        <option value="">Select Model</option>
+        <option>Innova</option>
+        <option>Verna</option>
+        <option>City</option>
+      </select>
+
+      <select id="fuel" class="border p-3 rounded" required>
+        <option value="">Fuel Type</option>
+        <option>Petrol</option>
+        <option>Diesel</option>
+        <option>CNG</option>
+        <option>Electric</option>
+      </select>
+
+      <input type="text" id="variant" placeholder="Variant / Year (Optional)" class="border p-3 rounded">
+
+      <select id="partCategory" class="border p-3 rounded col-span-full" required>
+        <option value="">Select Part Category</option>
+        <option value="Brakes">Brakes</option>
+        <option value="Batteries">Batteries</option>
+        <option value="Filters">Filters</option>
+        <option value="Lights">Lights</option>
+      </select>
+
+      <button type="submit" class="bg-red-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition col-span-full">Find Parts</button>
+    </form>
+  </section>
+
+  <!-- Parts Listing -->
+  <section id="partsSection" class="py-12 hidden">
+    <h2 class="text-2xl font-bold text-center mb-8">Available Parts</h2>
+    <div id="partsContainer" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4"></div>
+  </section>
+
+  <!-- Cart Section -->
+  <section class="py-12 bg-gray-100">
+    <h2 class="text-2xl font-bold text-center mb-6">Cart</h2>
+    <div id="cartContainer" class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow">
+      <ul id="cartList" class="space-y-2"></ul>
+      <p id="cartTotal" class="text-right font-bold mt-4">Total: ₹0</p>
+      <button class="bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition mt-4">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <footer class="bg-white py-6 text-center text-gray-500">
+    © 2025 Mech4Deals. All rights reserved.
+  </footer>
+
+  <script>
+    const parts = [
+      { name: "Brake Disc", category: "Brakes", price: 3200, image: "https://img.icons8.com/ios-filled/100/000000/brake-disc.png" },
+      { name: "Battery 12V", category: "Batteries", price: 5500, image: "https://img.icons8.com/ios-filled/100/000000/car-battery.png" },
+      { name: "Oil Filter", category: "Filters", price: 800, image: "https://img.icons8.com/ios-filled/100/000000/filter.png" },
+      { name: "Air Filter", category: "Filters", price: 1200, image: "https://img.icons8.com/ios-filled/100/000000/filter.png" },
+      { name: "Headlight", category: "Lights", price: 4800, image: "https://img.icons8.com/ios-filled/100/000000/car-headlight.png" },
+      { name: "Tail Light", category: "Lights", price: 3800, image: "https://img.icons8.com/ios-filled/100/000000/car-headlight.png" },
+    ];
+
+    const form = document.getElementById("partsForm");
+    const partsSection = document.getElementById("partsSection");
+    const partsContainer = document.getElementById("partsContainer");
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+
+    let cart = [];
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const selectedCategory = document.getElementById("partCategory").value;
+      const filteredParts = parts.filter(p => p.category === selectedCategory);
+
+      partsContainer.innerHTML = "";
+      filteredParts.forEach(part => {
+        const card = document.createElement("div");
+        card.className = "bg-gray-100 p-5 rounded-xl shadow hover:shadow-lg transition text-center";
+        card.innerHTML = `
+          <img src="${part.image}" alt="${part.name}" class="mx-auto mb-3">
+          <h3 class="text-lg font-semibold">${part.name}</h3>
+          <p class="font-bold text-lg mb-4">₹${part.price}</p>
+          <button class="bg-green-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-green-700 transition">Add to Cart</button>
+        `;
+        const button = card.querySelector("button");
+        button.addEventListener("click", function() {
+          cart.push(part);
+          updateCart();
+        });
+        partsContainer.appendChild(card);
+      });
+
+      partsSection.classList.remove("hidden");
+      window.scrollTo({ top: partsSection.offsetTop, behavior: 'smooth' });
+    });
+
+    function updateCart() {
+      cartList.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "flex justify-between border-b pb-1";
+        li.innerHTML = `
+          <span>${item.name}</span>
+          <span>₹${item.price}</span>
+        `;
+        cartList.appendChild(li);
+        total += item.price;
+      });
+
+      cartTotal.textContent = `Total: ₹${total}`;
+    }
+  </script>
+
+</body>
+</html>

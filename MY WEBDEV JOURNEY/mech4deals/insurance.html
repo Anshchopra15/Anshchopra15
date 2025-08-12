@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Insurance & Loan | Mech4Deals</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    .insurance-hero {
+  background: url('https://wallpaperaccess.com/full/7180286.jpg') no-repeat center center;
+  background-size: cover;
+  padding: 100px 20px;
+  color: white;
+  text-align: center;
+  position: relative;
+}
+
+
+    .insurance-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .insurance-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .insurance-hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .insurance-hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background-color: #e60023;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #c4001f;
+    }
+
+    .services-section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card img {
+      width: 80px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .service-card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 20px;
+      background-color: #111;
+      color: #aaa;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="insurance-hero">
+    <h1>Insurance & Loan Services</h1>
+    <p>Protect your car and finance it smartly with Mech4Deals trusted services.</p>
+    <a href="#services" class="btn">Explore Now</a>
+  </section>
+
+  <section class="services-section" id="services">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" alt="Car Insurance">
+        <h3>Car Insurance</h3>
+        <p>Get instant quotes from top providers. Renew or buy car insurance at the best prices with zero hassle.</p>
+      </div>
+      <div class="service-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1198/1198299.png" alt="Car Loan">
+        <h3>Car Loan Assistance</h3>
+        <p>Apply for car loans with low interest rates. We help you find the right financing solution effortlessly.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Mech4Deals. All rights reserved.
+  </footer>
+
+</body>
+</html>
